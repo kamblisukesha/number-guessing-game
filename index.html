@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Guess the Number</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="card">
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+            <h1>Guess the Number</h1>
+            <p class="range">I'm thinking of a number between <span id="lo">1</span> and <span id="hi">100</span></p>
+            <div class="difficulty">
+                <button class="diff-btn" data-min="1" data-max="50" data-level="easy">Easy</button>
+                <button class="diff-btn active" data-min="1" data-max="100" data-level="medium">Medium</button>
+                <button class="diff-btn" data-min="1" data-max="500" data-level="hard">Hard</button>
+            </div>
+            <input type="number" id="guessInput" placeholder="What is your guess?" />
+            <button id="guessBtn">Guess</button>
+            <button id="resetBtn" class="secondary">Play Again</button>
+            <div id="message"></div>
+            <div id="attempts">Attempts: 0</div>
+            <div id="bestScore">Best: --</div>
+        </div>
+
+        <!-- Must stay BEFORE script.js loads, so the script can find it -->
+        <div id="confettiContainer"></div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
