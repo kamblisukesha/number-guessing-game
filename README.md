@@ -2,7 +2,7 @@
 
 A responsive, mobile-friendly number-guessing game built with plain HTML, CSS, and JavaScript — no frameworks, no build step, no dependencies.
 
-**[Live demo](#)** — replace this with your Netlify/GitHub Pages link once deployed.
+**[Live demo](https://kamblisukesha.github.io/number-guessing-game/)** — replace this with your Netlify/GitHub Pages link once deployed.
 
 ## Features
 
