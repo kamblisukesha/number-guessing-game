@@ -1,180 +1,277 @@
 :root {
-  --bg-grad-1: #667eea;
-  --bg-grad-2: #764ba2;
-  --card-bg: #ffffff;
-  --text-main: #333;
-  --text-muted: #777;
-  --input-border: #ddd;
-  --btn-bg: #667eea;
-  --btn-text: #ffffff;
-  --diff-bg: #eee;
-  --diff-text: #666;
+     --bg-grad-1: #667eea;
+     --bg-grad-2: #764ba2;
+     --card-bg: #ffffff;
+     --text-main: #333;
+     --text-muted: #777;
+     --input-border: #ddd;
+     --btn-bg: #667eea;
+     --btn-text: #ffffff;
+     --diff-bg: #eee;
+     --diff-text: #666;
 }
-body.dark {
-  --bg-grad-1: #1f1c2c;
-  --bg-grad-2: #302b47;
-  --card-bg: #23222e;
-  --text-main: #eee;
-  --text-muted: #999;
-  --input-border: #444;
-  --btn-bg: #7c8cff;
-  --btn-text: #111;
-  --diff-bg: #333;
-  --diff-text: #ccc;
+ body.dark {
+     --bg-grad-1: #1f1c2c;
+     --bg-grad-2: #302b47;
+     --card-bg: #23222e;
+     --text-main: #eee;
+     --text-muted: #999;
+     --input-border: #444;
+     --btn-bg: #7c8cff;
+     --btn-text: #111;
+     --diff-bg: #333;
+     --diff-text: #ccc;
 }
-
-            * {
-                box-sizing: border-box;
-            }
-            body {
-                margin: 0;
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-family: system-ui, sans-serif;
-                background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
-                transition: background 0.3s ease;
-                padding: 16px;
-            }
-            .card {
-                background: var(--card-bg);
-                position: relative;
-                transition: background 0.3s ease;
-                border-radius: 16px;
-                padding: 32px 24px;
-                max-width: 380px;
-                width: 100%;
-                text-align: center;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            }
-            h1 {
-                margin: 0 0 8px;
-                font-size: clamp(20px, 5vw, 28px);
-                color: var(--text-main);
-            }
-            p.range {
-                color: var(--text-muted);
-                margin-bottom: 20px;
-            }
-            input {
-                width: 100%;
-                padding: 12px;
-                font-size: 18px;
-                border: 2px solid var(--input-border);
-                border-radius: 8px;
-                text-align: center;
-                margin-bottom: 12px;
-                background: var(--card-bg);
-                color: var(--text-main);
-            }
-            input:focus {
-                outline: none;
-                border-color: #667eea;
-            }
-            button {
-                width: 100%;
-                padding: 12px;
-                font-size: 16px;
-                font-weight: bold;
-                background: var(--btn-bg);
-                color: var(--btn-text);
-                border: none;
-                border-radius: 8px;
-                cursor: pointer;
-                margin-bottom: 8px;
-                transition: transform 0.12s ease, background 0.2s ease;
-            }
-            button:active {
-                transform: scale(0.98);
-            }
-            button.secondary {
-                background: #aaa;
-                display: none;
-            }
-            #message {
-                min-height: 28px;
-                font-size: 17px;
-                font-weight: 600;
-                margin: 14px 0;
-            }
-            #attempts, #bestScore {
-                color: var(--text-muted);
-                font-size: 14px;
-            }
-            .difficulty {
-                display: flex;
-                gap: 8px;
-                margin-bottom: 16px;
-            }
-            .diff-btn {
-                flex: 1;
-                padding: 8px;
-                font-size: 13px;
-                font-weight: 600;
-                background: var(--diff-bg);
-                color: var(--diff-text);
-                border: 2px solid transparent;
-                border-radius: 8px;
-                cursor: pointer;
-            }
-            .theme-toggle {
-                position: absolute;
-                top: 12px;
-                right: 12px;
-                width: auto;
-                padding: 6px 10px;
-                font-size: 16px;
-                background: transparent;
-                border: none;
-                cursor: pointer;
-                margin-bottom: 0;
-            }
-            .diff-btn.active {
-                background: #eef0fd;
-                color: #667eea;
-                border-color: #667eea;
-            }
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(-6px); }
-                to   { opacity: 1; transform: translateY(0); }
-            }
-            @keyframes shake {
-                0%, 100% { transform: translateX(0); }
-                20% { transform: translateX(-8px); }
-                40% { transform: translateX(8px); }
-                60% { transform: translateX(-6px); }
-                80% { transform: translateX(6px); }
-            }
-            @keyframes pop {
-                0%   { transform: scale(1); }
-                50%  { transform: scale(1.15); }
-                100% { transform: scale(1); }
-            }
-            .card { animation: fadeIn 0.4s ease; }
-            #message.animate { animation: fadeIn 0.25s ease; }
-            #message.correct-pop { animation: pop 0.45s ease; }
-            input.shake { animation: shake 0.35s ease; }
-
-            #confettiContainer {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                pointer-events: none;
-                overflow: hidden;
-                z-index: 999;
-            }
-            .confetti-piece {
-                position: absolute;
-                top: -10px;
-                width: 8px;
-                height: 14px;
-                opacity: 0.9;
-                animation: confettiFall linear forwards;
-            }
-            @keyframes confettiFall {
-                0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
-                100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-            }
+ * {
+     box-sizing: border-box;
+}
+ body {
+     margin: 0;
+     min-height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-family: system-ui, sans-serif;
+     background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+     transition: background 0.3s ease;
+     padding: 16px;
+}
+ .card {
+     background: var(--card-bg);
+     position: relative;
+     transition: background 0.3s ease;
+     border-radius: 16px;
+     padding: 32px 24px;
+     max-width: 380px;
+     width: 100%;
+     text-align: center;
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+ h1 {
+     margin: 0 0 8px;
+     font-size: clamp(20px, 5vw, 28px);
+     color: var(--text-main);
+}
+ p.range {
+     color: var(--text-muted);
+     margin-bottom: 20px;
+}
+ input {
+     width: 100%;
+     padding: 12px;
+     font-size: 18px;
+     border: 2px solid var(--input-border);
+     border-radius: 8px;
+     text-align: center;
+     margin-bottom: 12px;
+     background: var(--card-bg);
+     color: var(--text-main);
+}
+ input:focus {
+     outline: none;
+     border-color: #667eea;
+}
+ button {
+     width: 100%;
+     padding: 12px;
+     font-size: 16px;
+     font-weight: bold;
+     background: var(--btn-bg);
+     color: var(--btn-text);
+     border: none;
+     border-radius: 8px;
+     cursor: pointer;
+     margin-bottom: 8px;
+     transition: transform 0.12s ease, background 0.2s ease;
+}
+ button:active {
+     transform: scale(0.98);
+}
+ button.secondary {
+     background: #aaa;
+     display: none;
+}
+ #message {
+     min-height: 28px;
+     font-size: 17px;
+     font-weight: 600;
+     margin: 14px 0;
+}
+ #attempts, #bestScore {
+     color: var(--text-muted);
+     font-size: 14px;
+}
+ .difficulty {
+     display: flex;
+     gap: 8px;
+     margin-bottom: 16px;
+}
+ .diff-btn {
+     flex: 1;
+     padding: 8px;
+     font-size: 13px;
+     font-weight: 600;
+     background: var(--diff-bg);
+     color: var(--diff-text);
+     border: 2px solid transparent;
+     border-radius: 8px;
+     cursor: pointer;
+}
+ .theme-toggle {
+     position: absolute;
+     top: 12px;
+     right: 12px;
+     width: auto;
+     padding: 6px 10px;
+     font-size: 16px;
+     background: transparent;
+     border: none;
+     cursor: pointer;
+     margin-bottom: 0;
+}
+ .diff-btn.active {
+     background: #eef0fd;
+     color: #667eea;
+     border-color: #667eea;
+}
+ @keyframes fadeIn {
+     from {
+         opacity: 0;
+         transform: translateY(-6px);
+    }
+     to {
+         opacity: 1;
+         transform: translateY(0);
+    }
+}
+ @keyframes shake {
+     0%, 100% {
+         transform: translateX(0);
+    }
+     20% {
+         transform: translateX(-8px);
+    }
+     40% {
+         transform: translateX(8px);
+    }
+     60% {
+         transform: translateX(-6px);
+    }
+     80% {
+         transform: translateX(6px);
+    }
+}
+ @keyframes pop {
+     0% {
+         transform: scale(1);
+    }
+     50% {
+         transform: scale(1.15);
+    }
+     100% {
+         transform: scale(1);
+    }
+}
+ .card {
+     animation: fadeIn 0.4s ease;
+}
+ #message.animate {
+     animation: fadeIn 0.25s ease;
+}
+ #message.correct-pop {
+     animation: pop 0.45s ease;
+}
+ input.shake {
+     animation: shake 0.35s ease;
+}
+ #confettiContainer {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     pointer-events: none;
+     overflow: hidden;
+     z-index: 999;
+}
+ .confetti-piece {
+     position: absolute;
+     top: -10px;
+     width: 8px;
+     height: 14px;
+     opacity: 0.9;
+     animation: confettiFall linear forwards;
+}
+ #message.status-low {
+     color: #2980b9;
+}
+ #message.status-high {
+     color: #c0392b;
+}
+ #message.status-error {
+     color: #e67e22;
+}
+ #message.status-correct {
+     color: #27ae60;
+}
+ body.dark #message.status-low {
+     color: #6ab0f3;
+}
+ body.dark #message.status-high {
+     color: #ff6b6b;
+}
+ body.dark #message.status-error {
+     color: #ffb74d;
+}
+ body.dark #message.status-correct {
+     color: #4ade80;
+}
+ #message {
+     color: var(--text-main);
+}
+ #message.status-error {
+     color: #e67e22;
+}
+ #message.status-correct {
+     color: #27ae60;
+}
+ #message.status-low {
+     color: #2980b9;
+}
+ #message.status-high {
+     color: #c0392b;
+}
+ body.dark #message.status-error {
+     color: #ffb74d;
+}
+ body.dark #message.status-correct {
+     color: #4ade80;
+}
+ body.dark #message.status-low {
+     color: #6ab0f3;
+}
+ body.dark #message.status-high {
+     color: #ff6b6b;
+}
+ #hintText {
+     font-size: 13px;
+     font-weight: 400;
+     color: var(--text-muted);
+     min-height: 18px;
+     margin-top: -8px;
+     margin-bottom: 8px;
+}
+ #hintText.animate {
+     animation: fadeIn 0.25s ease;
+}
+ @keyframes confettiFall {
+     0% {
+         transform: translateY(0) rotate(0deg);
+         opacity: 1;
+    }
+     100% {
+         transform: translateY(110vh) rotate(720deg);
+         opacity: 0;
+    }
+}
+ 
